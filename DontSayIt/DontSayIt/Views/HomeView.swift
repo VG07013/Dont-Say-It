@@ -50,6 +50,8 @@ struct HomeView: View {
                     Label("Play", systemImage: "play.fill")
                 }
                 .buttonStyle(BigButtonStyle())
+
+                CompanyFooter()
             }
         }
         .padding(.horizontal, 24)
@@ -86,6 +88,27 @@ private struct VoiceCheckRow: View {
         .padding(16)
         .background(Theme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Theme.line, lineWidth: 1))
+    }
+}
+
+/// VG Creative Labs credit plus the Privacy, Terms and Support links App Review expects.
+private struct CompanyFooter: View {
+    var body: some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 16) {
+                Link("Privacy", destination: URL(string: "https://vgcreativelabs.com/dont-say-it/")!)
+                Link("Terms", destination: URL(string: "https://vgcreativelabs.com/terms/")!)
+                Link("Support", destination: URL(string: "mailto:support@vgcreativelabs.com?subject=Don%27t%20Say%20It%21%20support")!)
+            }
+            .font(.system(size: 13, weight: .medium))
+            .foregroundStyle(Theme.paper.opacity(0.8))
+
+            Text("A VG Creative Labs game")
+                .font(.system(size: 12))
+                .foregroundStyle(Theme.muted)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 4)
     }
 }
 

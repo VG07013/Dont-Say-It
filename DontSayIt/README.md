@@ -18,3 +18,7 @@ A full native rebuild of the party word game. Describe the word on the card with
 - `Resources/cards.json`: 100 cards, 5 banned words each
 
 Requires iOS 17. The old Capacitor version is still in the repo root for reference.
+
+## Company
+
+Don't Say It is a VG Creative Labs LLC product. The home screen links the privacy policy (https://vgcreativelabs.com/dont-say-it/), Terms of Use (https://vgcreativelabs.com/terms/) and support (support@vgcreativelabs.com). If the app adds an SDK, network call or new stored data, update the privacy page (repo `VG07013/vg-creative-labs`, `dont-say-it/index.html`) and App Privacy in App Store Connect the same day.
