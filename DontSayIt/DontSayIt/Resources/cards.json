@@ -15,7 +15,7 @@
       "Lava",
       "Erupt",
       "Mountain",
-      "Hot",
+      "Magma",
       "Ash"
     ]
   },
@@ -63,7 +63,7 @@
     "word": "Elephant",
     "banned": [
       "Trunk",
-      "Big",
+      "Ears",
       "Gray",
       "Tusks",
       "Peanuts"
@@ -85,8 +85,8 @@
       "Colors",
       "Sky",
       "Arc",
-      "Storm",
-      "Gold"
+      "Leprechaun",
+      "Pot Of Gold"
     ]
   },
   {
@@ -95,7 +95,7 @@
       "Carrot",
       "Winter",
       "Cold",
-      "Build",
+      "Frosty",
       "Melt"
     ]
   },
@@ -115,7 +115,7 @@
       "Jump",
       "Pouch",
       "Australia",
-      "Baby",
+      "Joey",
       "Hop"
     ]
   },
@@ -124,9 +124,9 @@
     "banned": [
       "Rain",
       "Wet",
-      "Open",
-      "Handle",
-      "Shade"
+      "Storm",
+      "Mary Poppins",
+      "Parasol"
     ]
   },
   {
@@ -146,7 +146,7 @@
       "Wings",
       "Breathe",
       "Scales",
-      "Castle"
+      "Knight"
     ]
   },
   {
@@ -165,7 +165,7 @@
       "Web",
       "Eight",
       "Legs",
-      "Bug",
+      "Tarantula",
       "Crawl"
     ]
   },
@@ -176,7 +176,7 @@
       "Music",
       "Strum",
       "Rock",
-      "Play"
+      "Chords"
     ]
   },
   {
@@ -185,7 +185,7 @@
       "Doctor",
       "Sick",
       "Nurse",
-      "Bed",
+      "Patient",
       "Emergency"
     ]
   },
@@ -196,7 +196,7 @@
       "Pilot",
       "Wings",
       "Airport",
-      "Sky"
+      "Jet"
     ]
   },
   {
@@ -206,7 +206,7 @@
       "Lunch",
       "Ham",
       "Cheese",
-      "Layers"
+      "Sub"
     ]
   },
   {
@@ -244,7 +244,7 @@
     "banned": [
       "Reflection",
       "Glass",
-      "Look",
+      "Selfie",
       "Bathroom",
       "Face"
     ]
@@ -265,7 +265,7 @@
       "Time",
       "Hands",
       "Tick",
-      "Wall",
+      "Minute",
       "Hour"
     ]
   },
@@ -306,7 +306,7 @@
       "Photo",
       "Snap",
       "Lens",
-      "Smile"
+      "Flash"
     ]
   },
   {
@@ -386,7 +386,7 @@
       "Metal",
       "Beep",
       "Computer",
-      "Future"
+      "AI"
     ]
   },
   {
@@ -415,8 +415,8 @@
       "Ring",
       "Ding",
       "Visitor",
-      "Press",
-      "Front"
+      "Button",
+      "Knock"
     ]
   },
   {
@@ -446,7 +446,7 @@
       "Tree",
       "Swing",
       "Ape",
-      "Zoo"
+      "Primate"
     ]
   },
   {
@@ -455,7 +455,7 @@
       "River",
       "Cliff",
       "Drop",
-      "Rocks",
+      "Niagara",
       "Splash"
     ]
   },
@@ -474,7 +474,7 @@
     "banned": [
       "King",
       "Queen",
-      "Head",
+      "Royal",
       "Gold",
       "Jewels"
     ]
@@ -516,7 +516,7 @@
       "Hoot",
       "Bird",
       "Wise",
-      "Eyes"
+      "Nocturnal"
     ]
   },
   {
@@ -524,7 +524,7 @@
     "banned": [
       "School",
       "Bag",
-      "Carry",
+      "Books",
       "Zipper",
       "Straps"
     ]
@@ -534,7 +534,7 @@
     "banned": [
       "Hiss",
       "Slither",
-      "Long",
+      "Fangs",
       "Reptile",
       "Venom"
     ]
@@ -546,7 +546,7 @@
       "Storm",
       "Loud",
       "Boom",
-      "Rain"
+      "Clap"
     ]
   },
   {
@@ -555,7 +555,7 @@
       "Soap",
       "Pop",
       "Blow",
-      "Float",
+      "Wand",
       "Gum"
     ]
   },
@@ -676,7 +676,7 @@
       "Slow",
       "Reptile",
       "Green",
-      "Sea"
+      "Tortoise"
     ]
   },
   {
@@ -685,7 +685,7 @@
       "Sleep",
       "Night",
       "Bed",
-      "Wear",
+      "PJs",
       "Comfy"
     ]
   },
@@ -714,7 +714,7 @@
     "banned": [
       "Directions",
       "Lost",
-      "Paper",
+      "Compass",
       "Treasure",
       "Roads"
     ]
@@ -736,7 +736,7 @@
       "Kitchen",
       "Beep",
       "Popcorn",
-      "Food"
+      "Leftovers"
     ]
   },
   {
@@ -744,7 +744,7 @@
     "banned": [
       "Ice",
       "Snow",
-      "House",
+      "Inuit",
       "Cold",
       "Dome"
     ]
@@ -756,7 +756,7 @@
       "Ocean",
       "Fish",
       "Swim",
-      "Princess"
+      "Ariel"
     ]
   },
   {
@@ -764,8 +764,8 @@
     "banned": [
       "Climb",
       "Steps",
-      "Up",
-      "High",
+      "Roof",
+      "Painter",
       "Rungs"
     ]
   },
@@ -796,7 +796,7 @@
       "Morning",
       "Ring",
       "Snooze",
-      "Bed"
+      "Beep"
     ]
   },
   {
@@ -814,9 +814,9 @@
     "banned": [
       "River",
       "Cross",
-      "Over",
+      "Golden Gate",
       "Water",
-      "Cars"
+      "Troll"
     ]
   },
   {
@@ -865,7 +865,7 @@
       "Nail",
       "Tool",
       "Hit",
-      "Build",
+      "Pound",
       "Bang"
     ]
   },
@@ -873,10 +873,10 @@
     "word": "Parachute",
     "banned": [
       "Jump",
-      "Sky",
+      "Skydiving",
       "Plane",
       "Fall",
-      "Diving"
+      "Ripcord"
     ]
   },
   {
@@ -894,7 +894,7 @@
     "banned": [
       "Eyes",
       "Dark",
-      "Wear",
+      "Beach",
       "Shades",
       "Summer"
     ]
@@ -904,7 +904,7 @@
     "banned": [
       "Stars",
       "Space",
-      "Look",
+      "Astronomy",
       "Far",
       "Lens"
     ]
@@ -924,7 +924,7 @@
     "banned": [
       "Camping",
       "Sleep",
-      "Outside",
+      "Stakes",
       "Poles",
       "Zip"
     ]
@@ -935,7 +935,7 @@
       "Extinct",
       "Fossil",
       "Bones",
-      "Big",
+      "T-Rex",
       "Prehistoric"
     ]
   },
@@ -954,9 +954,9 @@
     "banned": [
       "Keys",
       "Music",
-      "Play",
-      "Black",
-      "White"
+      "Grand",
+      "Notes",
+      "Pedals"
     ]
   },
   {

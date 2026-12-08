@@ -446,6 +446,31 @@
       display: none;
     }
 
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 18px;
+      margin: 18px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .legal-links a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 2px;
+    }
+
+    .legal-links a:active {
+      color: var(--brand);
+    }
+
+    .legal-credit {
+      text-align: center;
+      margin: 6px 0 0;
+    }
+
     @media (min-width: 340px) {
       .bad-words {
         grid-template-columns: 1fr 1fr;
@@ -576,6 +601,13 @@
       </div>
 
       <p class="small" id="deckInfo"></p>
+
+      <nav class="legal-links" aria-label="Privacy, terms and support">
+        <a href="https://vgcreativelabs.com/dont-say-it/">Privacy Policy</a>
+        <a href="https://vgcreativelabs.com/terms/">Terms of Use</a>
+        <a href="mailto:support@vgcreativelabs.com?subject=Don%27t%20Say%20It%21%20support">Support</a>
+      </nav>
+      <p class="small legal-credit">© VG Creative Labs LLC</p>
     </div>
 
     <div id="game" class="hidden">
@@ -609,226 +641,10 @@
     </div>
   </div>
 
+  <script src="cards.js"></script>
   <script>
-    const baseCards = [
-      { word: "Pizza", forbidden: ["cheese", "slice", "pepperoni", "oven", "crust"] },
-      { word: "Elephant", forbidden: ["trunk", "big", "gray", "zoo", "tusks"] },
-      { word: "School", forbidden: ["teacher", "class", "homework", "student", "desk"] },
-      { word: "Ice Cream", forbidden: ["cold", "cone", "vanilla", "scoop", "dessert"] },
-      { word: "Soccer", forbidden: ["ball", "goal", "kick", "field", "team"] },
-      { word: "Birthday", forbidden: ["cake", "party", "candles", "gift", "age"] },
-      { word: "Ocean", forbidden: ["water", "waves", "beach", "fish", "salt"] },
-      { word: "Robot", forbidden: ["machine", "metal", "computer", "AI", "battery"] },
-      { word: "Superhero", forbidden: ["cape", "power", "villain", "mask", "save"] },
-      { word: "Movie", forbidden: ["screen", "actor", "popcorn", "theater", "watch"] },
-      { word: "Dog", forbidden: ["bark", "puppy", "tail", "bone", "leash"] },
-      { word: "Rain", forbidden: ["water", "cloud", "umbrella", "wet", "storm"] },
-      { word: "Apple", forbidden: ["fruit", "red", "tree", "pie", "bite"] },
-      { word: "Car", forbidden: ["drive", "wheels", "road", "engine", "gas"] },
-      { word: "Book", forbidden: ["read", "pages", "story", "library", "author"] },
-      { word: "Dragon", forbidden: ["fire", "wings", "fly", "monster", "scales"] },
-      { word: "Guitar", forbidden: ["music", "strings", "band", "song", "instrument"] },
-      { word: "Basketball", forbidden: ["hoop", "ball", "court", "dribble", "shoot"] },
-      { word: "Computer", forbidden: ["keyboard", "screen", "mouse", "internet", "laptop"] },
-      { word: "Doctor", forbidden: ["hospital", "sick", "medicine", "patient", "nurse"] },
-      { word: "Firefighter", forbidden: ["fire", "truck", "hose", "rescue", "helmet"] },
-      { word: "Airplane", forbidden: ["fly", "sky", "pilot", "airport", "wings"] },
-      { word: "Train", forbidden: ["tracks", "station", "engine", "railroad", "ticket"] },
-      { word: "Cookie", forbidden: ["sweet", "chocolate", "bake", "milk", "crumbs"] },
-      { word: "Banana", forbidden: ["yellow", "fruit", "peel", "monkey", "bunch"] },
-      { word: "Lion", forbidden: ["king", "jungle", "roar", "mane", "cat"] },
-      { word: "Penguin", forbidden: ["ice", "bird", "cold", "waddle", "Antarctica"] },
-      { word: "Bicycle", forbidden: ["ride", "wheels", "pedal", "helmet", "chain"] },
-      { word: "Castle", forbidden: ["king", "queen", "princess", "tower", "knight"] },
-      { word: "Magic", forbidden: ["trick", "wand", "spell", "wizard", "hat"] },
-      { word: "Volcano", forbidden: ["lava", "eruption", "mountain", "hot", "ash"] },
-      { word: "Rainbow", forbidden: ["colors", "rain", "sky", "red", "blue"] },
-      { word: "Spider", forbidden: ["web", "legs", "crawl", "bite", "insect"] },
-      { word: "Shark", forbidden: ["ocean", "teeth", "fish", "fin", "swim"] },
-      { word: "Moon", forbidden: ["night", "sky", "space", "stars", "astronaut"] },
-      { word: "Sun", forbidden: ["hot", "sky", "day", "light", "yellow"] },
-      { word: "Piano", forbidden: ["keys", "music", "song", "instrument", "black"] },
-      { word: "Camera", forbidden: ["photo", "picture", "lens", "flash", "click"] },
-      { word: "Snowman", forbidden: ["snow", "winter", "carrot", "cold", "melt"] },
-      { word: "Pirate", forbidden: ["ship", "treasure", "sword", "map", "sea"] },
-      { word: "Ninja", forbidden: ["black", "sneak", "sword", "quiet", "mask"] },
-      { word: "Mermaid", forbidden: ["ocean", "tail", "fish", "water", "shell"] },
-      { word: "Rocket", forbidden: ["space", "launch", "moon", "ship", "blast"] },
-      { word: "Clown", forbidden: ["circus", "funny", "nose", "joke", "balloon"] },
-      { word: "Dinosaur", forbidden: ["T-Rex", "extinct", "fossil", "roar", "Jurassic"] },
-      { word: "Minecraft", forbidden: ["blocks", "creeper", "Steve", "diamond", "mine"] },
-      { word: "Fortnite", forbidden: ["battle", "royale", "build", "skin", "dance"] },
-      { word: "Mario", forbidden: ["Luigi", "Nintendo", "mushroom", "princess", "jump"] },
-      { word: "Pokemon", forbidden: ["Pikachu", "catch", "ball", "battle", "trainer"] },
-      { word: "YouTube", forbidden: ["video", "watch", "subscribe", "channel", "creator"] },
-      { word: "Phone", forbidden: ["call", "text", "screen", "app", "ring"] },
-      { word: "Tablet", forbidden: ["iPad", "screen", "touch", "app", "device"] },
-      { word: "Chair", forbidden: ["sit", "seat", "legs", "table", "furniture"] },
-      { word: "Bed", forbidden: ["sleep", "pillow", "blanket", "night", "mattress"] },
-      { word: "Toothbrush", forbidden: ["teeth", "paste", "brush", "clean", "bathroom"] },
-      { word: "Backpack", forbidden: ["school", "bag", "books", "zipper", "straps"] },
-      { word: "Pencil", forbidden: ["write", "eraser", "school", "lead", "paper"] },
-      { word: "Crayon", forbidden: ["color", "draw", "wax", "box", "art"] },
-      { word: "Balloon", forbidden: ["air", "party", "pop", "float", "string"] },
-      { word: "Kite", forbidden: ["fly", "wind", "string", "sky", "park"] },
-      { word: "Swing", forbidden: ["playground", "seat", "push", "chains", "back"] },
-      { word: "Slide", forbidden: ["playground", "down", "climb", "stairs", "park"] },
-      { word: "Zoo", forbidden: ["animals", "cage", "lion", "monkey", "visit"] },
-      { word: "Farm", forbidden: ["cow", "barn", "tractor", "animals", "farmer"] },
-      { word: "Cow", forbidden: ["milk", "moo", "farm", "grass", "spots"] },
-      { word: "Horse", forbidden: ["ride", "farm", "neigh", "saddle", "mane"] },
-      { word: "Chicken", forbidden: ["egg", "farm", "cluck", "feathers", "wings"] },
-      { word: "Monkey", forbidden: ["banana", "tree", "zoo", "swing", "ape"] },
-      { word: "Tiger", forbidden: ["stripes", "cat", "jungle", "orange", "roar"] },
-      { word: "Giraffe", forbidden: ["neck", "tall", "spots", "zoo", "Africa"] },
-      { word: "Turtle", forbidden: ["shell", "slow", "water", "green", "reptile"] },
-      { word: "Frog", forbidden: ["jump", "green", "pond", "ribbit", "legs"] },
-      { word: "Bee", forbidden: ["honey", "sting", "buzz", "yellow", "flower"] },
-      { word: "Butterfly", forbidden: ["wings", "fly", "caterpillar", "insect", "colors"] },
-      { word: "Ant", forbidden: ["tiny", "insect", "colony", "hill", "picnic"] },
-      { word: "Snake", forbidden: ["slither", "hiss", "reptile", "venom", "bite"] },
-      { word: "Octopus", forbidden: ["tentacles", "ocean", "eight", "ink", "sea"] },
-      { word: "Whale", forbidden: ["ocean", "big", "water", "blowhole", "swim"] },
-      { word: "Dolphin", forbidden: ["ocean", "smart", "jump", "swim", "water"] },
-      { word: "Starfish", forbidden: ["ocean", "star", "sea", "beach", "arms"] },
-      { word: "Beach", forbidden: ["sand", "ocean", "waves", "swim", "sun"] },
-      { word: "Mountain", forbidden: ["climb", "snow", "high", "hike", "peak"] },
-      { word: "Forest", forbidden: ["trees", "woods", "animals", "green", "nature"] },
-      { word: "Desert", forbidden: ["sand", "hot", "cactus", "dry", "camel"] },
-      { word: "Cactus", forbidden: ["desert", "spikes", "plant", "green", "sharp"] },
-      { word: "Flower", forbidden: ["plant", "petals", "smell", "garden", "rose"] },
-      { word: "Tree", forbidden: ["leaves", "wood", "branches", "forest", "trunk"] },
-      { word: "Pumpkin", forbidden: ["orange", "Halloween", "pie", "carve", "seed"] },
-      { word: "Ghost", forbidden: ["boo", "scary", "Halloween", "white", "haunt"] },
-      { word: "Vampire", forbidden: ["teeth", "blood", "bat", "Dracula", "night"] },
-      { word: "Zombie", forbidden: ["dead", "brain", "walk", "monster", "scary"] },
-      { word: "Santa", forbidden: ["Christmas", "gifts", "sleigh", "reindeer", "beard"] },
-      { word: "Snowflake", forbidden: ["snow", "winter", "cold", "white", "ice"] },
-      { word: "Present", forbidden: ["gift", "wrap", "birthday", "Christmas", "box"] },
-      { word: "Candy", forbidden: ["sweet", "sugar", "Halloween", "chocolate", "treat"] },
-      { word: "Popcorn", forbidden: ["movie", "butter", "snack", "theater", "bucket"] },
-      { word: "Hot Dog", forbidden: ["bun", "sausage", "ketchup", "mustard", "baseball"] },
-      { word: "Burger", forbidden: ["bun", "meat", "cheese", "fries", "patty"] },
-      { word: "Fries", forbidden: ["potato", "salt", "ketchup", "crispy", "burger"] },
-      { word: "Pancake", forbidden: ["breakfast", "syrup", "flat", "butter", "stack"] },
-      { word: "Donut", forbidden: ["hole", "sweet", "sprinkles", "frosting", "circle"] },
-      { word: "Cupcake", forbidden: ["cake", "frosting", "small", "sweet", "sprinkles"] },
-      { word: "Baseball", forbidden: ["bat", "ball", "glove", "home run", "pitch"] },
-      { word: "Football", forbidden: ["touchdown", "helmet", "field", "quarterback", "team"] },
-      { word: "Tennis", forbidden: ["racket", "ball", "net", "court", "serve"] },
-      { word: "Swimming", forbidden: ["water", "pool", "float", "dive", "goggles"] },
-      { word: "Skateboard", forbidden: ["wheels", "ride", "trick", "board", "helmet"] },
-      { word: "Roller Coaster", forbidden: ["ride", "fast", "theme park", "loop", "scream"] },
-      { word: "Ferris Wheel", forbidden: ["ride", "circle", "carnival", "high", "seats"] },
-      { word: "Museum", forbidden: ["art", "history", "exhibit", "painting", "visit"] },
-      { word: "Library", forbidden: ["books", "read", "quiet", "shelves", "borrow"] },
-      { word: "Restaurant", forbidden: ["food", "menu", "waiter", "eat", "table"] },
-      { word: "Grocery Store", forbidden: ["food", "cart", "buy", "aisle", "checkout"] },
-      { word: "Airport", forbidden: ["plane", "flight", "pilot", "ticket", "travel"] },
-      { word: "Hospital", forbidden: ["doctor", "nurse", "sick", "patient", "medicine"] },
-      { word: "Police Officer", forbidden: ["cop", "badge", "law", "arrest", "car"] },
-      { word: "Chef", forbidden: ["cook", "food", "kitchen", "restaurant", "hat"] },
-      { word: "Artist", forbidden: ["paint", "draw", "canvas", "color", "brush"] },
-      { word: "Singer", forbidden: ["song", "music", "microphone", "voice", "concert"] },
-      { word: "Dancer", forbidden: ["music", "move", "stage", "ballet", "feet"] },
-      { word: "Astronaut", forbidden: ["space", "moon", "rocket", "NASA", "helmet"] },
-      { word: "Scientist", forbidden: ["lab", "experiment", "test", "science", "coat"] },
-      { word: "Teacher", forbidden: ["school", "class", "student", "homework", "lesson"] },
-      { word: "Dentist", forbidden: ["teeth", "mouth", "toothbrush", "clean", "cavity"] },
-      { word: "Mailman", forbidden: ["letter", "mail", "deliver", "package", "box"] },
-      { word: "Queen", forbidden: ["king", "crown", "royal", "castle", "princess"] },
-      { word: "Knight", forbidden: ["armor", "sword", "castle", "king", "shield"] },
-      { word: "Wizard", forbidden: ["magic", "wand", "spell", "robe", "hat"] },
-      { word: "Unicorn", forbidden: ["horn", "horse", "rainbow", "magic", "white"] },
-      { word: "Alien", forbidden: ["space", "UFO", "planet", "green", "Mars"] },
-      { word: "Planet", forbidden: ["space", "Earth", "Mars", "orbit", "solar"] },
-      { word: "Star", forbidden: ["sky", "night", "space", "shine", "sun"] },
-      { word: "Cloud", forbidden: ["sky", "rain", "white", "weather", "float"] },
-      { word: "Thunder", forbidden: ["storm", "loud", "lightning", "rain", "sky"] },
-      { word: "Lightning", forbidden: ["storm", "bright", "thunder", "sky", "electric"] },
-      { word: "Wind", forbidden: ["blow", "air", "kite", "storm", "weather"] },
-      { word: "Fire", forbidden: ["hot", "flame", "burn", "smoke", "red"] },
-      { word: "Ice", forbidden: ["cold", "freeze", "water", "cube", "slippery"] },
-      { word: "Mirror", forbidden: ["reflection", "glass", "look", "face", "bathroom"] },
-      { word: "Clock", forbidden: ["time", "hour", "minute", "watch", "tick"] },
-      { word: "Lamp", forbidden: ["light", "bulb", "desk", "room", "turn on"] },
-      { word: "Door", forbidden: ["open", "close", "knob", "room", "house"] },
-      { word: "Window", forbidden: ["glass", "see", "outside", "open", "curtain"] },
-      { word: "TV", forbidden: ["screen", "watch", "remote", "show", "channel"] },
-      { word: "Remote", forbidden: ["TV", "buttons", "control", "channel", "click"] },
-      { word: "Blanket", forbidden: ["sleep", "bed", "warm", "cover", "soft"] },
-      { word: "Pillow", forbidden: ["sleep", "bed", "head", "soft", "night"] },
-      { word: "Shoes", forbidden: ["feet", "wear", "walk", "laces", "socks"] },
-      { word: "Hat", forbidden: ["head", "wear", "cap", "sun", "baseball"] },
-      { word: "Gloves", forbidden: ["hands", "wear", "winter", "fingers", "warm"] },
-      { word: "Sunglasses", forbidden: ["eyes", "sun", "wear", "dark", "glasses"] },
-      { word: "Soap", forbidden: ["wash", "clean", "hands", "bathroom", "bubbles"] },
-      { word: "Shampoo", forbidden: ["hair", "wash", "bath", "soap", "bottle"] },
-      { word: "Towel", forbidden: ["dry", "bath", "water", "beach", "cloth"] },
-      { word: "Trash Can", forbidden: ["garbage", "throw", "bin", "waste", "bag"] },
-      { word: "Key", forbidden: ["lock", "door", "open", "metal", "car"] }
-    ];
-
-    const TOTAL_CARD_COUNT = 1000;
-
-    const qualityCardGroups = [
-      { hints: ["pet", "home", "fur", "tail", "animal"], words: words("dog cat puppy kitten hamster gerbil rabbit goldfish parrot lizard turtle ferret budgie canary pony duck goat mouse rat") },
-      { hints: ["farm", "barn", "field", "milk", "animal"], words: words("cow horse pig sheep chicken rooster turkey donkey llama alpaca goose duck goat rabbit calf bull ox mare foal lamb chick hen") },
-      { hints: ["wild", "zoo", "fur", "tail", "animal"], words: words("lion tiger bear wolf fox deer moose elk bison zebra giraffe elephant rhino hippo kangaroo koala panda monkey gorilla chimpanzee orangutan lemur sloth otter beaver skunk squirrel chipmunk hedgehog porcupine bat camel leopard cheetah panther hyena meerkat badger weasel seal walrus dolphin whale") },
-      { hints: ["bird", "wings", "nest", "fly", "feathers"], words: words("eagle hawk owl crow raven robin sparrow swan peacock ostrich flamingo pelican penguin seagull crane heron stork parrot canary cardinal woodpecker hummingbird falcon vulture toucan") },
-      { hints: ["ocean", "water", "swim", "fins", "sea"], words: words("shark octopus squid crab lobster shrimp clam oyster starfish jellyfish seahorse stingray manta eel salmon tuna trout cod bass catfish swordfish whale dolphin seal walrus turtle coral anemone mussel scallop urchin plankton barracuda piranha guppy carp haddock sardine anchovy") },
-      { hints: ["bug", "crawl", "tiny", "legs", "garden"], words: words("snake cobra python gecko iguana alligator crocodile frog toad salamander newt bee wasp hornet ant termite beetle ladybug butterfly moth caterpillar spider scorpion tick flea mosquito fly dragonfly grasshopper cricket mantis worm snail slug centipede millipede firefly cicada roach") },
-      { hints: ["fruit", "sweet", "juicy", "tree", "snack"], words: words("apple banana orange grape strawberry blueberry raspberry blackberry cherry peach pear plum mango pineapple watermelon cantaloupe melon kiwi lemon lime coconut avocado apricot fig date raisin pomegranate cranberry grapefruit papaya guava nectarine tangerine tomato olive passionfruit persimmon lychee dragonfruit") },
-      { hints: ["vegetable", "garden", "green", "cook", "healthy"], words: words("carrot potato broccoli cauliflower spinach lettuce cabbage onion garlic pepper cucumber celery corn pea bean zucchini squash pumpkin radish beet turnip mushroom asparagus artichoke eggplant kale leek okra parsnip yam sweetpotato pickle chili ginger basil parsley cilantro") },
-      { hints: ["food", "meal", "plate", "hungry", "kitchen"], words: words("pizza burger fries hotdog sandwich taco burrito nachos quesadilla pasta spaghetti lasagna noodle rice sushi ramen soup salad steak bacon sausage meatball bread toast bagel muffin pancake waffle donut cookie cupcake brownie cake pie icecream popsicle popcorn pretzel cracker cereal oatmeal yogurt cheese butter candy chocolate marshmallow jelly jam honey syrup ketchup mustard salsa") },
-      { hints: ["drink", "cup", "sip", "cold", "thirsty"], words: words("water milk juice soda lemonade coffee tea cocoa smoothie milkshake cider slushie cola espresso latte mocha cappuccino rootbeer") },
-      { hints: ["place", "building", "door", "people", "inside"], words: words("home house apartment school classroom library museum hospital airport station restaurant cafe bakery grocery market mall theater cinema playground park zoo farm hotel bank church temple mosque courthouse postoffice office factory warehouse stadium gym salon barbershop pharmacy clinic dentist cabin castle palace") },
-      { hints: ["outside", "earth", "nature", "ground", "travel"], words: words("beach bridge tunnel city town village road street sidewalk highway trail campsite harbor dock pier island cave cliff canyon valley hill mountain forest jungle desert swamp meadow field garden yard lake river stream pond waterfall volcano glacier iceberg shore reef dune") },
-      { hints: ["weather", "sky", "water", "season", "outside"], words: words("cloud rain snow hail sleet fog mist wind thunder lightning storm tornado hurricane rainbow sunshine sunset sunrise frost breeze blizzard drizzle shower downpour puddle mud sand grass flower tree bush leaf root branch vine moss fern cactus rose tulip daisy sunflower lily orchid") },
-      { hints: ["space", "sky", "night", "orbit", "rocket"], words: words("moon sun star planet comet meteor galaxy asteroid astronaut alien spaceship rocket satellite eclipse universe telescope mars venus jupiter saturn neptune mercury pluto nebula orbit crater gravity") },
-      { hints: ["home", "room", "use", "object", "inside"], words: words("chair table desk couch sofa bed pillow blanket lamp mirror clock door window curtain rug carpet shelf cabinet drawer closet fridge freezer oven stove microwave toaster blender kettle sink faucet toilet shower bathtub towel soap shampoo toothbrush toothpaste comb brush razor sponge broom mop vacuum trashcan key lock candle frame vase bowl plate cup glass mug fork spoon knife napkin") },
-      { hints: ["tool", "fix", "hand", "work", "make"], words: words("hammer screwdriver wrench pliers saw drill nail screw bolt tape glue ruler level ladder shovel rake hoe axe chisel clamp file sandpaper roller bucket rope chain wire pipe hose wheel engine motor battery magnet spring gear pulley lever compass flashlight lantern helmet gloves goggles needle thread zipper button") },
-      { hints: ["material", "make", "solid", "build", "touch"], words: words("cloth fabric leather cotton wool silk denim plastic rubber metal steel iron copper bronze silver gold glass wood paper cardboard stone brick cement concrete clay foam wax oil coal chalk powder") },
-      { hints: ["screen", "device", "button", "electric", "digital"], words: words("computer laptop tablet phone keyboard mouse monitor screen printer camera speaker microphone headphone charger cable router modem wifi internet app browser email message video movie cartoon show music song podcast radio game console controller joystick robot drone laser password code file folder photo selfie emoji sticker") },
-      { hints: ["school", "class", "learn", "paper", "teacher"], words: words("book notebook paper pencil pen marker crayon eraser ruler backpack calculator scissors glue paint canvas chalk whiteboard desk class teacher student homework quiz test grade lesson chapter story poem dictionary map globe science math history art drawing sketch poster") },
-      { hints: ["vehicle", "ride", "road", "wheel", "travel"], words: words("car truck bus train airplane jet helicopter boat ship canoe kayak ferry submarine bicycle scooter skateboard motorcycle tractor ambulance firetruck policecar taxi van wagon sled snowmobile subway tram trolley carriage cart stroller elevator escalator balloon trailer bulldozer crane forklift") },
-      { hints: ["wear", "body", "fabric", "closet", "style"], words: words("shirt pants shorts jeans dress skirt jacket coat sweater hoodie socks shoes boots sandals hat cap scarf belt tie necklace bracelet ring watch glasses sunglasses crown mask purse wallet uniform pajamas swimsuit costume") },
-      { hints: ["body", "person", "skin", "move", "feel"], words: words("hair head face eye nose mouth ear tooth tongue hand finger thumb arm elbow shoulder chest back belly leg knee foot toe skin bone heart brain") },
-      { hints: ["sport", "team", "score", "ball", "play"], words: words("soccer basketball baseball football tennis golf hockey volleyball swimming running jogging racing cycling skating skiing snowboarding surfing boxing wrestling karate yoga bowling chess checkers cards dice puzzle videogame minecraft fortnite mario pokemon tag hideandseek catch dodgeball kickball softball badminton pingpong lacrosse rugby cricket cheerleading gymnastics frisbee archery darts billiards") },
-      { hints: ["outside", "trip", "gear", "adventure", "nature"], words: words("fishing camping hiking climbing sailing rowing diving hunting picnic kayaking rafting skating skiing surfing snorkeling backpacking exploring trekking walking jogging running") },
-      { hints: ["person", "job", "work", "uniform", "helper"], words: words("doctor nurse dentist teacher principal chef baker waiter cashier police firefighter soldier pilot astronaut scientist engineer artist singer dancer actor clown magician pirate ninja wizard superhero queen king prince princess knight farmer gardener mechanic plumber electrician carpenter driver mailman barber photographer reporter author librarian coach referee judge mayor president parent mother father brother sister baby friend") },
-      { hints: ["move", "body", "fast", "action", "outside"], words: words("run walk jump hop skip crawl climb swim dive fly drive ride sail row skate ski dance spin roll slide swing bounce shake stomp march chase escape enter exit") },
-      { hints: ["voice", "mouth", "sound", "words", "noise"], words: words("sing shout whisper laugh cry smile frown talk speak yell call answer ask tell read spell count announce cheer joke argue") },
-      { hints: ["hands", "object", "action", "make", "use"], words: words("cook bake cut chop stir mix pour spill wash clean sweep mop vacuum brush paint draw write build fix break open close lock unlock push pull lift drop throw catch kick hit punch hug kiss wave point hold grab carry bring take give share hide seek find lose win play work rest sleep wake sit stand kneel bend stretch turn follow lead wait choose save buy sell pay trade wrap pack unpack fold tear rip sew knit plant water grow pick dig bury") },
-      { hints: ["feeling", "mood", "face", "heart", "person"], words: words("happy sad angry scared brave shy silly funny serious calm proud nervous excited bored surprised lonely jealous grumpy cheerful worried peaceful confused curious tired sleepy awake lazy busy lucky unlucky kind rude honest clever smart foolish") },
-      { hints: ["quality", "opposite", "appearance", "texture", "amount"], words: words("loud quiet fast slow hot cold warm cool wet dry soft hard smooth rough sharp dull heavy light big small tiny huge tall short long wide narrow deep shallow bright dark clean dirty fresh stale sweet sour salty bitter spicy plain fancy rich poor early late young old new ancient modern wild tame gentle mean pretty ugly beautiful strong weak broken empty full messy neat") },
-      { hints: ["magic", "story", "castle", "power", "pretend"], words: words("dragon unicorn mermaid fairy giant vampire zombie ghost monster wizard witch magic spell potion sword shield treasure pirate ninja superhero villain hero kingdom crown wand curse") },
-      { hints: ["party", "holiday", "celebrate", "gift", "decorations"], words: words("santa elf reindeer snowman snowflake present gift birthday party candle balloon cake candy pumpkin mask skeleton mummy holiday christmas halloween easter valentine fireworks parade confetti invitation ribbon") },
-      { hints: ["music", "stage", "sound", "perform", "show"], words: words("guitar piano drum violin trumpet flute saxophone microphone singer dancer band concert stage actor comedy joke circus clown acrobat puppet painting sculpture camera poster script novel") },
-      { hints: ["color", "paint", "bright", "shade", "rainbow"], words: words("red blue green yellow orange purple pink brown black white gray silver gold teal navy lime peach violet indigo tan beige maroon cyan magenta") },
-      { hints: ["number", "math", "count", "score", "order"], words: words("zero one two three four five six seven eight nine ten eleven twelve dozen hundred thousand million first second third double half quarter") },
-      { hints: ["shape", "line", "edge", "draw", "geometry"], words: words("circle square triangle rectangle oval diamond heart star cube cone sphere pyramid cylinder spiral zigzag corner side middle center top bottom front back") },
-      { hints: ["time", "calendar", "day", "season", "clock"], words: words("morning noon afternoon evening night midnight today tomorrow yesterday weekend monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december spring summer autumn winter minute hour week month year") },
-      { hints: ["family", "home", "people", "love", "relative"], words: words("mother father sister brother cousin aunt uncle grandma grandpa parent child daughter son baby toddler kid adult friend neighbor") },
-      { hints: ["town", "map", "travel", "country", "place"], words: words("america canada mexico france italy spain germany england ireland china japan india africa australia hawaii alaska texas florida california seattle chicago boston paris london tokyo") },
-      { hints: ["work", "office", "paper", "money", "business"], words: words("office desk meeting manager worker boss customer store shop bank money dollar coin wallet receipt ticket package box delivery mail stamp letter envelope") },
-      { hints: ["safety", "help", "emergency", "rules", "care"], words: words("alarm siren danger warning fire police hospital medicine bandage doctor nurse rescue safety helmet seatbelt whistle guard") }
-    ];
-
-    const ordinaryWordPool = buildQualityWordPool(qualityCardGroups);
-    const relatedForbiddenByWord = buildRelatedForbiddenByWord(qualityCardGroups);
-
-    const fallbackForbiddenSets = [
-      ["word", "answer", "name", "guess", "clue"],
-      ["thing", "stuff", "idea", "talk", "tell"],
-      ["person", "place", "object", "describe", "hint"],
-      ["make", "find", "look", "sound", "called"],
-      ["same", "kind", "type", "example", "meaning"],
-      ["common", "known", "think", "say", "name"]
-    ];
-
-    const cards = buildCards(baseCards, ordinaryWordPool);
-    const STORAGE_KEY = "dontSayItSavedDeckV6";
+    const cards = DECK_CARDS;
+    const STORAGE_KEY = "dontSayItSavedDeckV7";
 
     let deck = [];
     let score = 0;
@@ -876,117 +692,6 @@
     loadSavedDeck();
     updateDeckInfo();
     updateVoiceControls();
-
-    function words(text) {
-      return text.trim().split(/\s+/);
-    }
-
-    function buildQualityWordPool(groups) {
-      const wordPool = [];
-      const seen = new Set();
-      const longestGroup = Math.max(...groups.map(group => group.words.length));
-
-      for (let index = 0; index < longestGroup && wordPool.length < TOTAL_CARD_COUNT; index++) {
-        groups.forEach(group => {
-          const word = group.words[index];
-          if (!word || wordPool.length >= TOTAL_CARD_COUNT) return;
-
-          const normalizedWord = normalizeSpeechText(word);
-          if (!/^[a-z0-9]+$/.test(normalizedWord) || seen.has(normalizedWord)) return;
-
-          seen.add(normalizedWord);
-          wordPool.push(normalizedWord);
-        });
-      }
-
-      return wordPool;
-    }
-
-    function buildRelatedForbiddenByWord(groups) {
-      const relatedByWord = {};
-
-      groups.forEach(group => {
-        group.words.forEach((word, index) => {
-          const normalizedWord = normalizeSpeechText(word);
-          if (relatedByWord[normalizedWord]) return;
-
-          const nearbyWords = getNearbyWords(group.words, index);
-          relatedByWord[normalizedWord] = [...group.hints, ...nearbyWords]
-            .map(hint => toTitleCase(normalizeSpeechText(hint)))
-            .filter(Boolean)
-            .filter(uniqueText)
-            .filter(hint => normalizeSpeechText(hint) !== normalizedWord)
-            .slice(0, 5);
-        });
-      });
-
-      return relatedByWord;
-    }
-
-    function getNearbyWords(groupWords, index) {
-      return [
-        ...groupWords.slice(Math.max(0, index - 2), index),
-        ...groupWords.slice(index + 1, index + 4)
-      ];
-    }
-
-    function buildCards(seedCards, wordPool) {
-      const hintMap = buildSeedHintMap(seedCards);
-
-      return wordPool.slice(0, TOTAL_CARD_COUNT).map((word, index) => ({
-        word: toTitleCase(word),
-        forbidden: buildForbiddenWords(word, hintMap, index)
-      }));
-    }
-
-    function buildSeedHintMap(seedCards) {
-      const hintMap = new Map();
-
-      seedCards.forEach(card => {
-        const cardWords = normalizeSpeechText(card.word).split(" ").filter(Boolean);
-
-        cardWords.forEach(word => {
-          addHintsForWord(hintMap, word, card.forbidden);
-        });
-      });
-
-      seedCards.forEach(card => {
-        card.forbidden.forEach((hint, index) => {
-          const siblingHints = [card.word, ...card.forbidden.filter((_, hintIndex) => hintIndex !== index)];
-
-          normalizeSpeechText(hint).split(" ").filter(Boolean).forEach(word => {
-            addHintsForWord(hintMap, word, siblingHints);
-          });
-        });
-      });
-
-      return hintMap;
-    }
-
-    function addHintsForWord(hintMap, word, hintsToAdd) {
-      const hints = hintMap.get(word) || [];
-      hintsToAdd.forEach(hint => hints.push(hint));
-      hintMap.set(word, hints.filter(uniqueText));
-    }
-
-    function buildForbiddenWords(word, hintMap, index) {
-      const curatedHints = hintMap.get(word) || [];
-      const relatedHints = relatedForbiddenByWord[word] || [];
-      const fallbackHints = fallbackForbiddenSets[index % fallbackForbiddenSets.length];
-
-      return [...curatedHints, ...relatedHints, ...fallbackHints]
-        .filter(uniqueText)
-        .filter(hint => normalizeSpeechText(hint) !== word)
-        .slice(0, 5);
-    }
-
-    function toTitleCase(word) {
-      return word.charAt(0).toUpperCase() + word.slice(1);
-    }
-
-    function uniqueText(value, index, list) {
-      return list.findIndex(item => item.toLowerCase() === value.toLowerCase()) === index;
-    }
 
     function setTime(seconds) {
       document.getElementById("roundTime").value = seconds;

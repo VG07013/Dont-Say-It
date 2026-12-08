@@ -15,7 +15,7 @@ A full native rebuild of the party word game. Describe the word on the card with
 - `Game/WordMatcher.swift`: catches banned words plus plurals and verb forms
 - `Game/Card.swift`: loads `Resources/cards.json` and deals without repeats until the deck runs out
 - `Views/`: home, setup, hand-off, turn, recap
-- `Resources/cards.json`: 100 cards, 5 banned words each
+- `Resources/cards.json`: 100 cards, 5 banned words each (`npm test` at the repo root checks them for filler and give-aways)
 
 Requires iOS 17. The old Capacitor version is still in the repo root for reference.
 
