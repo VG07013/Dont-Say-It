@@ -9,6 +9,7 @@ Players describe the big word on the card without saying any of the forbidden wo
 - Mobile-first HTML/CSS/JavaScript game in `www/`
 - Capacitor iOS project in `ios/`
 - Saved shuffled word bank using `localStorage`
+- 1,000 hand-written cards in `www/cards.js`, each with 5 obvious blocked words (run `npm test` to check the deck)
 - Polished iPhone-friendly layout with safe-area support
 
 ## Local Setup
